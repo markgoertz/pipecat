@@ -9,15 +9,13 @@
 import base64
 import json
 import time
-import traceback
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional
+from typing import Optional
 
 from loguru import logger
 
 from pipecat.adapters.services.open_ai_realtime_adapter import (
     OpenAIRealtimeLLMAdapter,
-    OpenAIRealtimeLLMInvocationParams,
 )
 from pipecat.frames.frames import (
     BotStoppedSpeakingFrame,
@@ -64,7 +62,6 @@ from pipecat.utils.tracing.service_decorators import traced_openai_realtime, tra
 from . import events
 from .context import (
     OpenAIRealtimeAssistantContextAggregator,
-    OpenAIRealtimeLLMContext,
     OpenAIRealtimeUserContextAggregator,
 )
 from .frames import RealtimeFunctionCallResultFrame, RealtimeMessagesUpdateFrame
